@@ -33,8 +33,10 @@ except Exception as error:
 st.markdown("""
 <style>
 
+
 .stApp {
-    background-color: #F0F5FA;
+    background-color: #F5F4EC;
+    color: #26332E;
 }
 
 .block-container {
@@ -47,16 +49,12 @@ st.markdown("""
 }
 
 h1, h2, h3 {
-    color: #102B50 !important;
-}
-
-.stMarkdown, label {
-    color: #243B53;
+    color: #123C35 !important;
 }
 
 .dashboard-header {
     background: linear-gradient(
-        120deg, #102B50, #164B91
+        120deg, #123C35, #245C4B
     );
     padding: 30px;
     border-radius: 15px;
@@ -65,34 +63,43 @@ h1, h2, h3 {
 }
 
 .dashboard-header h1 {
-    color: white !important;
-    margin-bottom: 8px;
+    color: #FFFFFF !important;
     font-size: 34px;
 }
 
 .dashboard-header p {
-    color: #D6E8FF;
-    font-size: 17px;
-    margin-bottom: 8px;
+    color: #DCE9DF;
+    font-size: 16px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #D8E3D9;
+}
+
+label, [data-testid="stWidgetLabel"] p {
+    color: #26332E !important;
+    font-weight: 600;
 }
 
 .stButton > button[kind="primary"] {
-    background-color: #164B91;
+    background-color: #123C35;
     color: white;
-    border: none;
-    border-radius: 8px;
+    border: 1px solid #123C35;
+    border-radius: 9px;
     min-height: 48px;
     font-weight: 600;
 }
 
 .stButton > button[kind="primary"]:hover {
-    background-color: #102B50;
+    background-color: #245C4B;
     color: white;
 }
 
 .result-card {
-    background-color: white;
-    border: 2px solid #164B91;
+    background-color: #E4EDE5;
+    border: 2px solid #245C4B;
     border-radius: 15px;
     padding: 28px;
     text-align: center;
@@ -101,49 +108,33 @@ h1, h2, h3 {
 }
 
 .result-label {
-    color: #526780;
+    color: #52665B;
     font-size: 19px;
 }
 
 .result-value {
-    color: #164B91;
+    color: #123C35;
     font-size: 48px;
     font-weight: bold;
 }
 
-/* Professional section cards */
-
-div[data-testid="stVerticalBlockBorderWrapper"],
-div[data-testid="stVerticalBlockBorderWrapper"] > div,
-div[data-testid="stVerticalBlock"] > div[style*="border"] {
-    background-color: #FFFFFF !important;
-    border: 1px solid #D6E2F0 !important;
-    border-radius: 14px !important;
-    box-shadow: 0 4px 15px rgba(16, 43, 80, 0.10) !important;
+[data-baseweb="input"] input {
+    color: #26332E !important;
 }
 
-h3 {
-    color: #164B91 !important;
-    font-size: 24px !important;
-    font-weight: 700 !important;
-    border-bottom: 2px solid #E1EAF5;
-    padding-bottom: 12px !important;
+.stProgress > div > div > div > div {
+    background-color: #245C4B;
 }
 
-/* Input field labels */
-
-[data-testid="stWidgetLabel"] p {
-    font-size: 14px;
+.info-banner {
+    background-color: #E4EDE5;
+    color: #123C35 !important;
+    border-left: 5px solid #245C4B;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 15px;
     font-weight: 600;
-    color: #243B53;
-}
-
-/* Input field styling */
-
-[data-baseweb="input"],
-[data-baseweb="select"] > div {
-    background-color: #F5F8FC !important;
-    border-radius: 8px !important;
+    margin-bottom: 20px;
 }
 
 </style>
@@ -158,10 +149,12 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.info(
-    "Enter patient information and retinal biomarker "
-    "measurements to predict the visual acuity group."
-)
+st.markdown("""
+<div class="info-banner">
+    Enter patient information and retinal biomarker
+    measurements to predict the visual acuity group.
+</div>
+""", unsafe_allow_html=True)
 
 # Default input values
 defaults = {

@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.venv/
+.agents/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.ipynb_checkpoints/
+app_backup.py
+.streamlit/secrets.toml
